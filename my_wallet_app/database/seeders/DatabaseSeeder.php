@@ -89,13 +89,6 @@ class DatabaseSeeder extends Seeder
                 'status' => 'completed',
                 'metadata' => ['method' => 'bank_transfer', 'bank' => 'ABC Bank'],
             ]);
-
-            // Create topup methods
-            TopupMethod::create([
-                'topup_id' => $topup->id,
-                'name' => 'Bank Transfer',
-                'type' => 'bank',
-            ]);
         }
     }
 }
