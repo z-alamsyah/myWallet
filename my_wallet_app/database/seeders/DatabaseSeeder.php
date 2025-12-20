@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
         foreach ($users as $user) {
             $wallets->push(Wallet::create([
                 'user_id' => $user->id,
-                'balance' => 1000.00,
+                'balance' => 1000000,
             ]));
         }
 
@@ -59,21 +59,21 @@ class DatabaseSeeder extends Seeder
                 [
                     'wallet_id' => $wallet->id,
                     'expense_group_id' => $expenseGroups[0]->id, // Food & Dining
-                    'amount' => 25.50,
+                    'amount' => 25500,
                     'reference' => 'EXP-' . uniqid(),
                     'description' => 'Lunch at restaurant',
                 ],
                 [
                     'wallet_id' => $wallet->id,
                     'expense_group_id' => $expenseGroups[1]->id, // Transportation
-                    'amount' => 15.00,
+                    'amount' => 15000,
                     'reference' => 'EXP-' . uniqid(),
                     'description' => 'Gas refill',
                 ],
                 [
                     'wallet_id' => $wallet->id,
                     'expense_group_id' => $expenseGroups[2]->id, // Entertainment
-                    'amount' => 12.99,
+                    'amount' => 12990,
                     'reference' => 'EXP-' . uniqid(),
                     'description' => 'Movie ticket',
                 ],
@@ -84,7 +84,7 @@ class DatabaseSeeder extends Seeder
         foreach ($wallets as $wallet) {
             $topup = Topup::create([
                 'wallet_id' => $wallet->id,
-                'amount' => 500.00,
+                'amount' => 500000,
                 'reference' => 'TOP-' . uniqid(),
                 'status' => 'completed',
                 'metadata' => ['method' => 'bank_transfer', 'bank' => 'ABC Bank'],
