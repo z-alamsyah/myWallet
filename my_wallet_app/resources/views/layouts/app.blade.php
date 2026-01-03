@@ -55,11 +55,23 @@
                             </li>
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    {{ __('Wallet') }}
+                                    {{ __('Topup') }}
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="{{ route('topup.create') }}">{{ __('Topup') }}</a></li>
-                                    <li><a class="dropdown-item" href="{{ route('topup.index') }}">{{ __('Topup History') }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('topup.create') }}">{{ __('Topup Saldo') }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('topup.index') }}">{{ __('Riwayat Topup') }}</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    {{ __('Pengeluaran') }}
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="{{ route('expenses.create') }}">{{ __('Catat Pengeluaran') }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('expenses.index') }}">{{ __('Riwayat Pengeluaran') }}</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ route('expense-groups.create') }}">{{ __('Tambah Kategori') }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('expense-groups.index') }}">{{ __('Kelola Kategori') }}</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">

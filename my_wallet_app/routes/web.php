@@ -45,6 +45,25 @@ Route::prefix('topup')->middleware('auth')->group(function () {
     Route::get('/{id}', [App\Http\Controllers\TopupController::class, 'show'])->name('topup.show');
 });
 
+// Expense routes
+Route::prefix('expenses')->middleware('auth')->group(function () {
+    Route::get('/', [App\Http\Controllers\ExpenseController::class, 'index'])->name('expenses.index');
+    Route::get('/create', [App\Http\Controllers\ExpenseController::class, 'create'])->name('expenses.create');
+    Route::post('/', [App\Http\Controllers\ExpenseController::class, 'store'])->name('expenses.store');
+    Route::get('/{id}', [App\Http\Controllers\ExpenseController::class, 'show'])->name('expenses.show');
+    Route::get('/{id}/edit', [App\Http\Controllers\ExpenseController::class, 'edit'])->name('expenses.edit');
+    Route::put('/{id}', [App\Http\Controllers\ExpenseController::class, 'update'])->name('expenses.update');
+    Route::delete('/{id}', [App\Http\Controllers\ExpenseController::class, 'destroy'])->name('expenses.destroy');
+});
+
+// Expense Group routes
+Route::prefix('expense-groups')->middleware('auth')->group(function () {
+    Route::get('/', [App\Http\Controllers\ExpenseGroupController::class, 'index'])->name('expense-groups.index');
+    Route::get('/create', [App\Http\Controllers\ExpenseGroupController::class, 'create'])->name('expense-groups.create');
+    Route::post('/', [App\Http\Controllers\ExpenseGroupController::class, 'store'])->name('expense-groups.store');
+    Route::delete('/{id}', [App\Http\Controllers\ExpenseGroupController::class, 'destroy'])->name('expense-groups.destroy');
+});
+
 // Profile routes
 Route::prefix('profile')->middleware('auth')->group(function () {
     Route::get('/', [App\Http\Controllers\ProfileController::class, 'index'])->name('profile.index');

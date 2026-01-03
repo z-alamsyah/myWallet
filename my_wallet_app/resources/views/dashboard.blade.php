@@ -30,10 +30,10 @@
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <div class="card h-100 border-primary">
+                            <div class="card h-100 border-success">
                                 <div class="card-body text-center">
                                     <i class="fas fa-plus-circle fa-3x text-success mb-3"></i>
-                                    <h5 class="card-title">{{ __('Add Money') }}</h5>
+                                    <h5 class="card-title">{{ __('Topup Saldo') }}</h5>
                                     <p class="card-text">{{ __('Top up your wallet with various payment methods') }}</p>
                                     <a href="{{ route('topup.create') }}" class="btn btn-success">{{ __('Topup Now') }}</a>
                                 </div>
@@ -42,10 +42,10 @@
                         <div class="col-md-6 mb-3">
                             <div class="card h-100 border-danger">
                                 <div class="card-body text-center">
-                                    <i class="fas fa-history fa-3x text-danger mb-3"></i>
-                                    <h5 class="card-title">{{ __('View History') }}</h5>
-                                    <p class="card-text">{{ __('View your topup history') }}</p>
-                                    <a href="{{ route('topup.index') }}" class="btn btn-danger">{{ __('View Topup History') }}</a>
+                                    <i class="fas fa-minus-circle fa-3x text-danger mb-3"></i>
+                                    <h5 class="card-title">{{ __('Catat Pengeluaran') }}</h5>
+                                    <p class="card-text">{{ __('Catat pengeluaran berdasarkan kategori') }}</p>
+                                    <a href="{{ route('expenses.create') }}" class="btn btn-danger">{{ __('Catat Sekarang') }}</a>
                                 </div>
                             </div>
                         </div>
