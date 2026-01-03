@@ -37,22 +37,17 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 // Dashboard
 Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard')->middleware('auth');
 
+// Topup routes
+Route::prefix('topup')->middleware('auth')->group(function () {
+    Route::get('/', [App\Http\Controllers\TopupController::class, 'index'])->name('topup.index');
+    Route::get('/create', [App\Http\Controllers\TopupController::class, 'create'])->name('topup.create');
+    Route::post('/', [App\Http\Controllers\TopupController::class, 'store'])->name('topup.store');
+    Route::get('/{id}', [App\Http\Controllers\TopupController::class, 'show'])->name('topup.show');
+});
+
 // Profile routes
 Route::prefix('profile')->middleware('auth')->group(function () {
     Route::get('/', [App\Http\Controllers\ProfileController::class, 'index'])->name('profile.index');
     Route::get('/edit', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/password', [App\Http\Controllers\ProfileController::class, 'updatePassword'])->name('profile.update.password');
-
-// Test route for debugging
-Route::get('/test-password', function () {
-    $user = App\Models\User::first();
-    if ($user) {
-        return response()->json([
-            'user_id' => $user->id,
-            'email' => $user->email,
-            'current_password_valid' => \Illuminate\Support\Facades\Hash::check('password', $user->password)
-        ]);
-    }
-    return response()->json(['error' => 'User not found']);
-});
 });

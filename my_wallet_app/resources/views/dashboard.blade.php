@@ -35,17 +35,17 @@
                                     <i class="fas fa-plus-circle fa-3x text-success mb-3"></i>
                                     <h5 class="card-title">{{ __('Add Money') }}</h5>
                                     <p class="card-text">{{ __('Top up your wallet with various payment methods') }}</p>
-                                    <button class="btn btn-success" disabled>{{ __('Coming Soon') }}</button>
+                                    <a href="{{ route('topup.create') }}" class="btn btn-success">{{ __('Topup Now') }}</a>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <div class="card h-100 border-danger">
                                 <div class="card-body text-center">
-                                    <i class="fas fa-minus-circle fa-3x text-danger mb-3"></i>
-                                    <h5 class="card-title">{{ __('View Expenses') }}</h5>
-                                    <p class="card-text">{{ __('Track and manage your expenses') }}</p>
-                                    <button class="btn btn-danger" disabled>{{ __('Coming Soon') }}</button>
+                                    <i class="fas fa-history fa-3x text-danger mb-3"></i>
+                                    <h5 class="card-title">{{ __('View History') }}</h5>
+                                    <p class="card-text">{{ __('View your topup history') }}</p>
+                                    <a href="{{ route('topup.index') }}" class="btn btn-danger">{{ __('View Topup History') }}</a>
                                 </div>
                             </div>
                         </div>

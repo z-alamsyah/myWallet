@@ -29,9 +29,4 @@ class Topup extends Model
     {
         return $this->belongsTo(Wallet::class);
     }
-
-    public function topupMethods(): HasMany
-    {
-        return $this->hasMany(\App\Models\TopupMethod::class);
-    }
 }
